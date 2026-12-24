@@ -1,0 +1,265 @@
+body{background: #000; color: #fff;}
+header{
+    width: 100%; background: #000;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+}
+header .inner{
+    width: 100%; max-width: 1200px;
+    height: 90px; margin: 0 auto;
+    padding: 0 40px;
+    display: flex; flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+header .inner .logo{
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+}
+header .inner .logo img{width: 100%;}
+header .inner .category{
+    display: flex; flex-flow: row nowrap;
+    gap: 20px;
+}
+header .inner .category a{
+    font-size: 1.2rem;
+    font-weight: 420;
+    transition: transform 0.2s;
+}
+header .inner .category a.active{color: #0bec12;}
+header .inner .category a:hover{transform: translateY(-2px);}
+header .inner .hamburger{
+    width: 30px; height: 21px;
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    cursor: pointer;
+}
+header .inner .hamburger span{
+    width: 100%; height: 3px;
+    background: #fff;
+}
+header .inner .hamburger span:first-child{
+    width: 50%;
+}
+header .inner .hamburger span:last-child{
+    width: 75%;
+}
+
+main{
+    width: 100%; max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 40px 50px;
+}
+main .generation{
+    position: relative;
+    display: flex; flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    height: 70px;
+}
+main .generation h1{font-size: 1.5rem; font-weight: 350;}
+main .generation a{
+    position: absolute;
+    right: 0;
+    font-size: 1rem;
+}
+
+main .interview_list{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+main .interview_list .interview{
+    background: #333;
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    cursor: pointer;
+}
+main .interview_list .interview:hover{transform: translateY(-2px);}
+
+main .interview_list .interview .profile{
+    display: flex; flex-flow: row nowrap;
+    gap: 16px;
+    align-items: center;
+}
+main .interview_list .interview .profile .profile_img{
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+main .interview_list .interview .profile .profile_img img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+main .interview_list .interview:hover .profile .profile_img img{transform: scale(1.1);}
+
+main .interview_list .interview .profile .profile_info{
+    display: flex; flex-flow: column nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+}
+main .interview_list .interview .profile .profile_info h2{
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+main .interview_list .interview .profile .profile_info span{
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: #fff;
+}
+main .interview_list .interview .profile .profile_info .major{background: #2188b6;}
+main .interview_list .interview .profile .profile_info .non_major{background: #c54422;}
+
+main .interview_list .interview p{
+    font-size: 1rem;
+    padding-top: 16px;
+    line-height: 1.25rem;
+    word-break: keep-all;
+}
+
+main .interview_list .interview .hamburger{
+    width: 20px; height: 20px;
+    position: absolute;
+    top: 16px; right: 16px;
+    display: flex; flex-flow: column nowrap;
+    justify-content: space-around;
+}
+main .interview_list .interview .hamburger span{
+    width: 100%; height: 2px;
+    background: #898989;
+    transition: width 0.3s;
+}
+main .interview_list .interview .hamburger span:first-child{align-self: flex-start;}
+main .interview_list .interview .hamburger span:last-child{align-self: flex-end;}
+main .interview_list .interview:hover .hamburger span:first-child{width: 50%;}
+main .interview_list .interview:hover .hamburger span:last-child{width: 50%;}
+
+footer{width: 100%; background: #333;}
+footer .inner{
+    width: 100%; max-width: 1200px;
+    margin: 0 auto; padding: 30px 40px;
+    display: flex; flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+footer .inner .footer_left{
+    display: flex; flex-flow: column nowrap;
+    gap: 12px;
+    align-items: flex-start;
+}
+footer .inner .footer_left .rule{
+    font-size: 1rem;
+    display: flex; align-items: center;}
+footer .inner .footer_left .rule:hover{
+    transform: translateY(-2px) scale(1.01);
+    transition: transform 0.2s ease-in-out;
+}
+footer .inner .footer_left .sns{
+    display: flex; flex-flow: row nowrap;
+    gap: 10px;}
+footer .inner .footer_left .sns li{
+    width: 30px; height: 30px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+footer .inner .footer_left .sns li:hover{transform: translateY(-2px);}
+footer .inner .footer_left .sns li img{width: 18px; height: 18px;}
+footer .inner .footer_left .email{
+    display: flex; flex-flow: row nowrap;
+    align-items: center;
+    gap: 10px;
+}
+footer .inner .footer_left .email:hover{transform: translateY(-2px);}
+footer .inner .footer_left .email img{
+    width: 30px; height: 30px;
+    background: #000;
+    border-radius: 50%;
+    padding: 6px;
+}
+footer .inner .footer_left .email span{font-size: 1rem;}
+
+footer .inner .footer_right{}
+footer .inner .footer_right ul{
+    display: flex; flex-flow: row nowrap;
+    align-items: center;
+}
+footer .inner .footer_right ul li{
+    padding: 0 20px;
+    line-height: 1;
+}
+footer .inner .footer_right ul li:not(:first-child){border-left: 1px solid #606060;}
+footer .inner .footer_right ul li a{
+    display: block;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+footer .inner .footer_right ul li a:hover{transform: translateY(-2px);}
+
+footer .copyright{
+    background: #2c2b2b;
+    text-align: center;
+    padding: 8px 0;
+}
+footer .copyright small{
+    font-size: 0.8rem;
+    color: #c6c6c6;
+}
+
+@media screen and (max-width: 1080px) {
+    header .inner .logo{
+        width: 35px; height: 35px;
+    }
+    header .inner .category{
+        display: none;
+    }
+    header .inner .hamburger{
+        display: flex;
+    }
+    footer .inner{
+        flex-flow: column nowrap;
+        gap: 40px;
+        padding: 40px 16px;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    main .interview_list{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    header .inner{
+        height: 70px; padding: 0 16px;
+    }
+    main{
+        padding: 70px 16px 50px;
+    }
+}
+
+@media screen and (max-width: 750px) {
+    footer .inner .footer_right{
+        display: none;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    main .interview_list{
+        grid-template-columns:  1fr;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    header .inner .logo{
+        width: 30px; height: 30px;
+    }
+}
