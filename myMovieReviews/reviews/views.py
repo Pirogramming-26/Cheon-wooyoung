@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Review
+from .models import Review, Director
 
 def review_list(request):
     reviews = Review.objects.all()
@@ -23,3 +23,14 @@ def review_detail(request, pk):
     }
 
     return render(request, 'reviews/review_detail.html', context)
+
+def director_detail(request, pk):
+    director = get_object_or_404(Director, pk=pk)
+    reviews = director.reviews.all()
+
+    context = {
+        'director': director,
+        'reviews': reviews,
+    }
+
+    return render(request, 'reviews/director_detail.html', context)

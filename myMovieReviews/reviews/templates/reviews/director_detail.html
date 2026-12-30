@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ director.name }}</title>
+</head>
+<body>
+    <h1><a href="{% url 'review_list' %}">my Movie reviews</a></h1>
+
+    <h2>{{ director.name }} 감독의 영화</h2>
+
+    {% for review in reviews %}
+        <article>
+            <h3><a href="{% url 'review_detail' review.pk %}">{{ review.title }}</a></h3>
+            <p>개봉년도 {{ review.release_year }}</p>
+            <p>장르 {{ review.get_genre_display }}</p>
+            <p>별점 {{ review.rating }}</p>
+        </article>
+    {% endfor %}
+</body>
+</html>
