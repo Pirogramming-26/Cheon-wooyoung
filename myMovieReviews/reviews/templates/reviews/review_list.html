@@ -10,7 +10,7 @@
 
     {% for review in reviews %}
         <article>
-            <h2>{{ review.title }}</h2>
+            <h2><a href="{% url 'review_detail' review.pk %}">{{ review.title }}</a></h2>
             <p>개봉년도 {{ review.release_year }}</p>
             <p>장르 {{ review.get_genre_display }}</p>
             <p>별점 {{ review.rating }}</p>
