@@ -4,8 +4,25 @@ from .models import Review, Director
 def review_list(request):
     reviews = Review.objects.all()
 
+    genre = request.GET.get('genre', '')
+    sort = request.GET.get('sort', '')
+
+    if genre:
+        reviews = reviews.filter(genre=genre)
+
+    if sort == 'title':
+        reviews = reviews.order_by('title')
+    elif sort == 'rating':
+        reviews = reviews.order_by('-rating')
+    elif sort == 'runtime':
+        reviews = reviews.order_by('runtime')
+
+    
     context = {
         'reviews': reviews,
+        'genres': Review.GENRE_CHOICES,
+        'genre': genre,
+        'sort': sort,
     }
 
     return render(request, 'reviews/review_list.html', context)
