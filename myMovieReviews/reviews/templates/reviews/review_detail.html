@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ review.title }}</title>
+</head>
+<body>
+    <h1><a href="{% url 'review_list' %}">my Movie reviews</a></h1>
+
+    <article>
+        <h2>{{ review.title }}</h2>
+
+        <p>개봉년도 {{ review.release_year }}</p>
+        <p>감독 <a href="{% url 'director_detail' review.director.pk %}">{{ review.director.name }}</a></p>
+        <p>주연 {{ review.actor }}</p>
+        <p>장르 {{ review.get_genre_display }}</p>
+        <p>별점 {{ review.rating }}</p>
+        <p>러닝타임 {{ hours }}시간 {{ minutes }}분</p>
+
+        <p>{{ review.content }}</p>
+    </article>
+</body>
+</html>
