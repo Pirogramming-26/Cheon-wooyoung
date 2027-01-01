@@ -1,3 +1,12 @@
 from django.shortcuts import render
+from .models import Idea
 
-# Create your views here.
+
+def idea_list(request):
+    ideas = Idea.objects.all()
+
+    context = {
+        'ideas': ideas,
+    }
+
+    return render(request, 'ideas/idea_list.html', context)

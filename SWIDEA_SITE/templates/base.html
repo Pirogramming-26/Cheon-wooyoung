@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My SW Idea Manage{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'idea-list' %}" class="logo">
+                My SW Idea Manage
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#">아이디어 등록</a></li>
+                <li><a href="{% url 'idea-list' %}">아이디어 관리</a></li>
+                <li><a href="#">개발툴 등록</a></li>
+                <li><a href="#">개발툴 관리</a></li>
+            </ul>
+
+            <div class="nav-auth">
+                {% if user.is_authenticated %}
+                    <span>{{ user.nickname|default:user.username }}님</span>
+                    <button type="button">로그아웃</button>
+                {% else %}
+                    <a href="#">로그인</a>
+                    <a href="#">회원가입</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% block script %}
+    {% endblock %}
+</body>
+</html>

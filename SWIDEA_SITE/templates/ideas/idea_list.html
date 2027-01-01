@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}아이디어 관리{% endblock %}
+
+{% block content %}
+<section class="idea-list">
+    <h1>Idea List</h1>
+
+    <div class="idea-container">
+        {% for idea in ideas %}
+            <article class="idea-card">
+                <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+
+                <h2>{{ idea.title }}</h2>
+
+                <p>개발툴 : {{ idea.devtool.name }}</p>
+                <p>관심도 : {{ idea.interest }}</p>
+            </article>
+        {% empty %}
+            <p>등록된 아이디어가 없습니다.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
