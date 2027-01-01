@@ -125,7 +125,7 @@ main {
     line-height: 1.6;
 }
 
-.idea-detail-buttons {
+.idea-detail-buttons, .devtool-detail-buttons {
     display: flex;
     justify-content: center;
     gap: 15px;
@@ -133,7 +133,9 @@ main {
 }
 
 .idea-detail-buttons a,
-.idea-detail-buttons button {
+.idea-detail-buttons button,
+.devtool-detail-buttons a,
+.devtool-detail-buttons button {
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
@@ -143,18 +145,18 @@ main {
     cursor: pointer;
 }
 
-/* Idea Form */
-.idea-form {
+/* Idea, Devtool Form */
+.idea-form, .devtool-form {
     max-width: 700px;
     margin: 0 auto;
 }
 
-.idea-form h1 {
+.idea-form h1, .devtool-form h1 {
     text-align: center;
     margin-bottom: 40px;
 }
 
-.idea-form form {
+.idea-form form, .devtool-form form {
     padding: 30px;
     border: 1px solid #ddd;
     border-radius: 10px;
@@ -185,7 +187,7 @@ main {
     resize: vertical;
 }
 
-.idea-form button {
+.idea-form button, .devtool-form button {
     width: 100%;
     padding: 12px;
     border: none;
@@ -199,4 +201,64 @@ main {
 .errorlist {
     color: red;
     font-size: 14px;
+}
+
+/* DevTool List */
+.devtool-list h1,
+.devtool-detail h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.devtool-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.devtool-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 3fr;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.devtool-card h2 {
+    font-size: 20px;
+}
+
+/* DevTool Detail */
+.devtool-detail-container {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.devtool-detail-container h2 {
+    margin-bottom: 20px;
+}
+
+.devtool-detail-container p {
+    margin-bottom: 15px;
+}
+
+.devtool-ideas {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.devtool-ideas h3 {
+    margin-bottom: 15px;
+}
+
+.devtool-ideas li {
+    margin-bottom: 10px;
+}
+
+.devtool-ideas a:hover {
+    text-decoration: underline;
 }

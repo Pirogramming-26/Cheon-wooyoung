@@ -21,7 +21,7 @@
             <p>
                 예상 개발툴 :
                 {% if idea.devtool %}
-                    <a href="#">{{ idea.devtool.name }}</a>
+                    <a href="{% url 'devtool-detail' idea.devtool.pk %}">{{ idea.devtool.name }}</a>
                 {% else %}
                     미지정
                 {% endif %}

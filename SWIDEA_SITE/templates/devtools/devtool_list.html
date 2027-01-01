@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}개발툴 관리{% endblock %}
+
+{% block content %}
+<section class="devtool-list">
+    <h1>DevTool List</h1>
+
+    <div class="devtool-container">
+        {% for devtool in devtools %}
+            <article class="devtool-card">
+                <h2>
+                    <a href="{% url 'devtool-detail' devtool.pk %}">
+                        {{ devtool.name }}
+                    </a>
+                </h2>
+
+                <p>{{ devtool.kind }}</p>
+                <p>{{ devtool.content }}</p>
+            </article>
+        {% empty %}
+            <p>등록된 개발툴이 없습니다.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
