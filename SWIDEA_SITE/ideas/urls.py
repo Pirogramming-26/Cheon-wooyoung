@@ -8,4 +8,5 @@ urlpatterns = [
     path('ideas/<int:pk>/', views.idea_detail, name='idea-detail'),
     path('ideas/<int:pk>/update/', views.idea_update, name='idea-update'),
     path('ideas/<int:pk>/delete/', views.idea_delete, name='idea-delete'),
+    path('ideas/<int:pk>/star/', views.idea_star, name='idea-star'),
 ]

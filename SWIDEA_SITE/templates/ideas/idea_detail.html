@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}아이디어 상세{% endblock %}
 
@@ -9,6 +10,28 @@
     <div class="idea-detail-container">
         <div class="idea-detail-image">
             <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+
+            {% if user.is_authenticated %}
+                <form class="star-form"
+                    action="{% url 'idea-star' idea.pk %}"
+                    method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="star-button" aria-label="찜하기">
+                        {% if is_starred %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path }}"
+                class="star-button"
+                aria-label="로그인 후 찜하기">
+                    ☆
+                </a>
+            {% endif %}
         </div>
 
         <div class="idea-detail-info">
@@ -35,12 +58,19 @@
     </div>
 
     <div class="idea-detail-buttons">
-        <form action="{% url 'idea-delete' idea.pk %}" method="POST">
-            {% csrf_token %}
-            <button type="submit">삭제</button>
-        </form>
+        {% if user.is_authenticated %}
+            <form action="{% url 'idea-delete' idea.pk %}" method="POST">
+                {% csrf_token %}
+                <button type="submit">삭제</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}">삭제</a>
+        {% endif %}
         <a href="{% url 'idea-update' idea.pk %}">수정</a>
         <a href="{% url 'idea-list' %}">목록</a>
     </div>
 </section>
+{% endblock %}
+{% block script %}
+<script src="{% static 'js/idea.js' %}"></script>
 {% endblock %}

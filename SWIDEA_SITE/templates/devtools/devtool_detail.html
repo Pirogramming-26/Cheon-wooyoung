@@ -30,10 +30,14 @@
     </div>
 
     <div class="devtool-detail-buttons">
-        <form action="{% url 'devtool-delete' devtool.pk %}" method="POST">
-            {% csrf_token %}
-            <button type="submit">삭제</button>
-        </form>
+        {% if user.is_authenticated %}
+            <form action="{% url 'devtool-delete' devtool.pk %}" method="POST">
+                {% csrf_token %}
+                <button type="submit">삭제</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}">삭제</a>
+        {% endif %}
 
         <a href="{% url 'devtool-update' devtool.pk %}">수정</a>
         <a href="{% url 'devtool-list' %}">목록</a>

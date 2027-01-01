@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}아이디어 관리{% endblock %}
 
@@ -9,7 +10,31 @@
     <div class="idea-container">
         {% for idea in ideas %}
             <article class="idea-card">
-                <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                <div class="idea-thumbnail">
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+
+                    {% if user.is_authenticated %}
+                        <form class="star-form"
+                            action="{% url 'idea-star' idea.pk %}"
+                            method="POST">
+                            {% csrf_token %}
+
+                            <button type="submit" class="star-button" aria-label="찜하기">
+                                {% if idea.pk in starred_ideas %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                        class="star-button"
+                        aria-label="로그인 후 찜하기">
+                            ☆
+                        </a>
+                    {% endif %}
+                </div>
 
                 <h2><a href="{% url 'idea-detail' idea.pk %}">{{ idea.title }}</a></h2>
 
@@ -21,4 +46,8 @@
         {% endfor %}
     </div>
 </section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/idea.js' %}"></script>
 {% endblock %}
