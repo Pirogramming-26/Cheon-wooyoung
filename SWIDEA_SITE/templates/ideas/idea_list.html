@@ -11,7 +11,7 @@
             <article class="idea-card">
                 <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
 
-                <h2>{{ idea.title }}</h2>
+                <h2><a href="{% url 'idea-detail' idea.pk %}">{{ idea.title }}</a></h2>
 
                 <p>개발툴 : {{ idea.devtool.name }}</p>
                 <p>관심도 : {{ idea.interest }}</p>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}아이디어 상세{% endblock %}
+
+{% block content %}
+<section class="idea-detail">
+    <h1>Idea Detail</h1>
+
+    <div class="idea-detail-container">
+        <div class="idea-detail-image">
+            <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+        </div>
+
+        <div class="idea-detail-info">
+            <h2>{{ idea.title }}</h2>
+
+            <p>작성자 : {{ idea.author.nickname|default:idea.author.username }}</p>
+
+            <p>관심도 : {{ idea.interest }}</p>
+
+            <p>
+                예상 개발툴 :
+                {% if idea.devtool %}
+                    <a href="#">{{ idea.devtool.name }}</a>
+                {% else %}
+                    미지정
+                {% endif %}
+            </p>
+
+            <p>아이디어 설명</p>
+            <div class="idea-detail-content">
+                {{ idea.content|linebreaksbr }}
+            </div>
+        </div>
+    </div>
+
+    <div class="idea-detail-buttons">
+        <form action="{% url 'idea-delete' idea.pk %}" method="POST">
+            {% csrf_token %}
+            <button type="submit">삭제</button>
+        </form>
+        <a href="{% url 'idea-update' idea.pk %}">수정</a>
+        <a href="{% url 'idea-list' %}">목록</a>
+    </div>
+</section>
+{% endblock %}
