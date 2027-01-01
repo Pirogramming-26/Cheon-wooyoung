@@ -4,9 +4,25 @@ from .models import Idea, IdeaStar
 from .forms import IdeaForm
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
+from django.db.models import F, Count
 
 def idea_list(request):
+    sort = request.GET.get('sort', 'latest')
     ideas = Idea.objects.all()
+    
+    if sort == 'star':
+        ideas = ideas.annotate(
+            star_count=Count('stars')
+        ).order_by('-star_count', '-created_at', '-pk')
+
+    elif sort == 'title':
+        ideas = ideas.order_by('title', 'pk')
+
+    elif sort == 'oldest':
+        ideas = ideas.order_by('created_at', 'pk')
+
+    else:
+        ideas = ideas.order_by('-created_at', '-pk')
 
     starred_ideas = set()
 
@@ -21,6 +37,7 @@ def idea_list(request):
     context = {
         'ideas': ideas,
         'starred_ideas': starred_ideas,
+        'sort': sort,
     }
 
     return render(request, 'ideas/idea_list.html', context)
@@ -114,4 +131,30 @@ def idea_star(request, pk):
 
     return JsonResponse({
         'starred': created,
+    })
+
+@login_required
+@require_POST
+def idea_interest(request, pk):
+    idea = get_object_or_404(Idea, pk=pk)
+
+    direction = request.POST.get('direction')
+
+    if direction == 'up':
+        Idea.objects.filter(pk=pk).update(
+            interest=F('interest') + 1
+        )
+
+    elif direction == 'down':
+        Idea.objects.filter(pk=pk, interest__gt=0).update(
+            interest=F('interest') - 1
+        )
+
+    else:
+        return JsonResponse({'error': '잘못된 요청입니다.'}, status=400)
+
+    idea.refresh_from_db()
+
+    return JsonResponse({
+        'interest': idea.interest,
     })
