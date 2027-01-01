@@ -262,3 +262,55 @@ main {
 .devtool-ideas a:hover {
     text-decoration: underline;
 }
+
+/* Login & Signup */
+.auth-form {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.auth-form h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.auth-form form {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.auth-link a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Logout */
+.nav-auth button {
+    background: none;
+    border: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-auth a:hover,
+.nav-auth button:hover {
+    text-decoration: underline;
+}
