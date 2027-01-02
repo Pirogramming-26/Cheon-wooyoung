@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}개발툴 상세{% endblock %}
+
+{% block content %}
+<section class="devtool-detail">
+    <h1>DevTool Detail</h1>
+
+    <div class="devtool-detail-container">
+        <h2>{{ devtool.name }}</h2>
+
+        <p>개발툴 종류 : {{ devtool.kind }}</p>
+        <p>개발툴 설명 : {{ devtool.content|linebreaksbr }}</p>
+
+        <div class="devtool-ideas">
+            <h3>이 개발툴을 사용하는 아이디어</h3>
+
+            <ul>
+                {% for idea in ideas %}
+                    <li>
+                        <a href="{% url 'idea-detail' idea.pk %}">
+                            {{ idea.title }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li>해당 개발툴을 사용하는 아이디어가 없습니다.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="devtool-detail-buttons">
+        {% if user.is_authenticated %}
+            <form action="{% url 'devtool-delete' devtool.pk %}" method="POST">
+                {% csrf_token %}
+                <button type="submit">삭제</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}">삭제</a>
+        {% endif %}
+
+        <a href="{% url 'devtool-update' devtool.pk %}">수정</a>
+        <a href="{% url 'devtool-list' %}">목록</a>
+    </div>
+</section>
+{% endblock %}

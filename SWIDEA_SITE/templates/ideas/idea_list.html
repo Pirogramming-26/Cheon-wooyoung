@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}아이디어 관리{% endblock %}
+
+{% block content %}
+<section class="idea-list">
+    <h1>Idea List</h1>
+
+    <form method="GET" class="sort-form">
+        <select name="sort" onchange="this.form.submit()">
+            <option value="latest" {% if sort == 'latest' %}selected{% endif %}>
+                최신순
+            </option>
+
+            <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>
+                등록순
+            </option>
+
+            <option value="title" {% if sort == 'title' %}selected{% endif %}>
+                이름순
+            </option>
+
+            <option value="star" {% if sort == 'star' %}selected{% endif %}>
+                찜하기순
+            </option>
+        </select>
+    </form>
+
+    <div class="idea-container">
+        {% for idea in ideas %}
+            <article class="idea-card">
+                <div class="idea-thumbnail">
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+
+                    {% if user.is_authenticated %}
+                        <form class="star-form"
+                            action="{% url 'idea-star' idea.pk %}"
+                            method="POST">
+                            {% csrf_token %}
+
+                            <button type="submit" class="star-button" aria-label="찜하기">
+                                {% if idea.pk in starred_ideas %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                        class="star-button"
+                        aria-label="로그인 후 찜하기">
+                            ☆
+                        </a>
+                    {% endif %}
+                </div>
+
+                <h2><a href="{% url 'idea-detail' idea.pk %}">{{ idea.title }}</a></h2>
+
+                <p>개발툴 : {{ idea.devtool.name }}</p>
+                <div class="interest-container">
+                    <span>관심도 :</span>
+
+                    {% if user.is_authenticated %}
+                        <form class="interest-form"
+                            action="{% url 'idea-interest' idea.pk %}"
+                            method="POST">
+                            {% csrf_token %}
+
+                            <button type="submit" value="down">-</button>
+
+                            <span class="interest-value">
+                                {{ idea.interest }}
+                            </span>
+
+                            <button type="submit" value="up">+</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                        class="interest-button">-</a>
+
+                        <span class="interest-value">
+                            {{ idea.interest }}
+                        </span>
+
+                        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                        class="interest-button">+</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>등록된 아이디어가 없습니다.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/idea.js' %}"></script>
+{% endblock %}

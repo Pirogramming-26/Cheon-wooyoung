@@ -1,0 +1,417 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: #222;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Main */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.idea-list h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.idea-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.idea-card {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.idea-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.idea-card h2 {
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.idea-card p {
+    margin-bottom: 8px;
+}
+
+/* Idea Detail */
+.idea-detail h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.idea-detail-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.idea-detail-image {
+    width: 40%;
+}
+
+.idea-detail-image img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+
+.idea-detail-info {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.idea-detail-info h2 {
+    margin-bottom: 20px;
+}
+
+.idea-detail-info p {
+    margin-bottom: 15px;
+}
+
+.idea-detail-content {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.idea-detail-buttons, .devtool-detail-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.idea-detail-buttons a,
+.idea-detail-buttons button,
+.devtool-detail-buttons a,
+.devtool-detail-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Idea, Devtool Form */
+.idea-form, .devtool-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.idea-form h1, .devtool-form h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.idea-form form, .devtool-form form {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.idea-form button, .devtool-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.errorlist {
+    color: red;
+    font-size: 14px;
+}
+
+/* DevTool List */
+.devtool-list h1,
+.devtool-detail h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.devtool-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.devtool-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 3fr;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.devtool-card h2 {
+    font-size: 20px;
+}
+
+/* DevTool Detail */
+.devtool-detail-container {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.devtool-detail-container h2 {
+    margin-bottom: 20px;
+}
+
+.devtool-detail-container p {
+    margin-bottom: 15px;
+}
+
+.devtool-ideas {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.devtool-ideas h3 {
+    margin-bottom: 15px;
+}
+
+.devtool-ideas li {
+    margin-bottom: 10px;
+}
+
+.devtool-ideas a:hover {
+    text-decoration: underline;
+}
+
+/* Login & Signup */
+.auth-form {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.auth-form h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.auth-form form {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.auth-link a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Logout */
+.nav-auth button {
+    background: none;
+    border: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-auth a:hover,
+.nav-auth button:hover {
+    text-decoration: underline;
+}
+
+/* Idea Star */
+.idea-thumbnail,
+.idea-detail-image {
+    position: relative;
+}
+
+.idea-thumbnail img {
+    display: block;
+}
+
+.star-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+
+    color: #ffd700;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.star-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.star-button:disabled {
+    cursor: wait;
+}
+
+/* Idea Interest */
+.interest-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.interest-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.interest-form button,
+.interest-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.interest-form button:hover,
+.interest-button:hover {
+    background-color: #eee;
+}
+
+.interest-value {
+    min-width: 20px;
+    text-align: center;
+}
+
+.interest-form button:disabled {
+    cursor: wait;
+}
+
+/* Idea Sort */
+.sort-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.sort-form select {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 15px;
+    cursor: pointer;
+}

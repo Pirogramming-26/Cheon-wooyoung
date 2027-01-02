@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if devtool %}
+        개발툴 수정
+    {% else %}
+        개발툴 등록
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="devtool-form">
+    <h1>
+        {% if devtool %}
+            DevTool Update
+        {% else %}
+            DevTool Register
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">개발툴 이름</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.kind.id_for_label }}">개발툴 종류</label>
+            {{ form.kind }}
+            {{ form.kind.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.content.id_for_label }}">개발툴 설명</label>
+            {{ form.content }}
+            {{ form.content.errors }}
+        </div>
+
+        <button type="submit">
+            {% if devtool %}
+                수정
+            {% else %}
+                등록
+            {% endif %}
+        </button>
+    </form>
+</section>
+{% endblock %}
